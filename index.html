@@ -1015,19 +1015,54 @@
       color: #94A3B8;
     }
 
-    /* ==========================================================================
+  /* ==========================================================================
        13. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
        ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Prevent CSS Grid & Code Blocks from pushing past screen width */
+    .hero-grid,
+    .about-grid,
+    .contact-grid,
+    .projects-grid,
+    .skills-grid,
+    .cert-grid {
+      min-width: 0;
+    }
+
+    .hero-grid > *,
+    .about-grid > *,
+    .contact-grid > *,
+    .projects-grid > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    pre, code {
+      max-width: 100%;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
     @media (max-width: 900px) {
       .hero-grid,
       .about-grid,
       .contact-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 2.5rem;
       }
 
       .hero {
-        padding: 4rem 0 3.5rem;
+        padding: 3.5rem 0 3rem;
         text-align: center;
       }
 
@@ -1038,20 +1073,29 @@
 
       .hero-actions {
         justify-content: center;
+        flex-wrap: wrap;
       }
 
       .projects-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         max-width: 600px;
         margin: 0 auto;
       }
     }
 
     @media (max-width: 768px) {
+      .container {
+        width: 100%;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
       .nav-toggle-label {
         display: flex;
         align-items: center;
         justify-content: center;
+        cursor: pointer;
+        z-index: 1001;
       }
 
       .nav-links {
@@ -1068,8 +1112,10 @@
         box-shadow: var(--shadow-md);
         opacity: 0;
         visibility: hidden;
+        pointer-events: none;
         transform: translateY(-10px);
         transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+        z-index: 1000;
       }
 
       .nav-links li {
@@ -1087,79 +1133,57 @@
         display: none;
       }
 
-      .nav-toggle-checkbox:checked ~ .nav-links {
+      /* FIXED: Targets .nav-links inside <nav> when checkbox is checked */
+      .nav-toggle-checkbox:checked ~ nav .nav-links {
         opacity: 1;
         visibility: visible;
+        pointer-events: auto;
         transform: translateY(0);
+      }
+
+      /* Wrap pill badge & scale heading cleanly on mobile */
+      .hero-badge,
+      .section-badge {
+        white-space: normal;
+        text-align: center;
+        line-height: 1.4;
+        padding: 8px 14px;
+        max-width: 100%;
+      }
+
+      .hero h1,
+      .hero-title {
+        font-size: clamp(1.85rem, 8vw, 2.5rem);
+        line-height: 1.2;
+        word-wrap: break-word;
+      }
+
+      /* FIXED: Targets your actual .hero-actions button container */
+      .hero-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        width: 100%;
+      }
+
+      .hero-actions a,
+      .hero-actions .btn {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
       }
 
       .skills-grid,
       .focus-list,
       .cert-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .section {
-        padding: 3.75rem 0;
+        padding: 3.5rem 0;
       }
     }
-    /* 1. Global Mobile Overflow & Box-Sizing Safety */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html, body {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-/* 2. Make the Code Card & Preformatted Text Shrink on Mobile */
-.code-card, pre, code {
-  max-width: 100%;
-  overflow-x: auto;       /* Scrolls inside the box instead of breaking the page */
-  white-space: pre-wrap;  /* Wraps long lines cleanly on phones */
-  word-break: break-word;
-}
-
-/* 3. Mobile Breakpoint Fixes */
-@media (max-width: 768px) {
-  .container {
-    width: 100%;
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  /* Allow the university pill badge to wrap cleanly */
-  .hero-badge, .badge {
-    white-space: normal;
-    text-align: center;
-    line-height: 1.4;
-    padding: 8px 14px;
-    max-width: 100%;
-  }
-
-  /* Fluid heading size so "Hi, I'm Ayesha Umar" never clips */
-  h1, .hero-title {
-    font-size: clamp(1.85rem, 8vw, 2.5rem);
-    line-height: 1.2;
-    word-wrap: break-word;
-  }
-
-  /* Stack the two Hero buttons vertically on small phones */
-  .hero-buttons, .btn-group {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    width: 100%;
-  }
-
-  .hero-buttons a, .btn-group a {
-    width: 100%;
-    text-align: center;
-    justify-content: center;
-  }
-}
   </style>
 </head>
 <body>
@@ -1750,4 +1774,11 @@ html, body {
   </footer>
 
 </body>
+  <script>
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('nav-toggle').checked = false;
+      });
+    });
+  </script>
 </html>
