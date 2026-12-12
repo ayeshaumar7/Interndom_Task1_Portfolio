@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayesha Umar | Software Developer &amp; Cybersecurity Portfolio</title>
+
+  <!-- Two Complementary Google Fonts: 'Plus Jakarta Sans' (Headings) & 'Inter' (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. COHESIVE COLOR PALETTE & DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      /* Primary & Accent System: Authoritative Deep Navy & Vibrant Cobalt Blue */
+      --color-primary: #1E3A8A;
+      --color-primary-hover: #2563EB;
+      --color-primary-contrast: #FFFFFF;
+      --color-primary-soft: #DBEAFE;
+      --color-primary-border: #BFDBFE;
+
+      /* Neutral Surfaces & Typography */
+      --color-bg: #F8FAFC;
+      --color-surface: #FFFFFF;
+      --color-surface-alt: #F1F5F9;
+      --color-text-main: #0F172A;
+      --color-text-muted: #475569;
+      --color-border: #E2E8F0;
+
+      /* Typography */
+      --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Radii & Shadows */
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.07);
+      --shadow-hover: 0 18px 36px rgba(30, 58, 138, 0.13);
+
+      /* Layout Dimensions */
+      --container-max: 1120px;
+      --header-height: 76px;
+    }
+
+    /* ==========================================================================
+       2. RESET, SMOOTH SCROLLING & ZERO HORIZONTAL OVERFLOW
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 16px);
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg);
+      color: var(--color-text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      color: var(--color-text-main);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background-color: var(--color-primary-soft);
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.35rem 0.95rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--color-primary-border);
+      margin-bottom: 0.85rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-subtitle {
+      color: var(--color-text-muted);
+      font-size: 1rem;
+    }
+
+    /* ==========================================================================
+       3. CSS KEYFRAME ANIMATIONS
+       ========================================================================== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    @keyframes progressFill {
+      from {
+        width: 0;
+      }
+    }
+
+    /* ==========================================================================
+       4. NAVBAR & PURE-CSS MOBILE MENU
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      height: var(--header-height);
+      background: rgba(248, 250, 252, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--color-text-main);
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.25s ease;
+    }
+
+    .brand-logo span {
+      color: var(--color-primary);
+    }
+
+    .brand-logo:hover {
+      color: var(--color-primary);
+    }
+
+    .nav-toggle-checkbox {
+      display: none;
+    }
+
+    .nav-toggle-label {
+      display: none;
+      cursor: pointer;
+      padding: 0.55rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text-main);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-toggle-label:hover {
+      background-color: var(--color-primary-soft);
+      color: var(--color-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-link {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      position: relative;
+      padding: 0.35rem 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--color-primary);
+      border-radius: 2px;
+      transition: width 0.28s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--color-primary);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       5. BUTTONS & HOVER INTERACTIONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.85rem 1.65rem;
+      border-radius: var(--radius-full);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: var(--color-primary-contrast);
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.2);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-primary-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-outline {
+      background-color: var(--color-surface);
+      color: var(--color-text-main);
+      border-color: var(--color-border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       6. HERO / HOME SECTION (REPLACED WITH DEVELOPER CODE CARD)
+       ========================================================================== */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      background: radial-gradient(circle at 86% 18%, rgba(219, 234, 254, 0.78) 0%, rgba(248, 250, 252, 0) 60%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .hero-content {
+      animation: fadeInUp 0.75s ease-out both;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      background: var(--color-primary-soft);
+      border: 1px solid var(--color-primary-border);
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.25rem, 4.8vw, 3.45rem);
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-title span {
+      color: var(--color-primary);
+    }
+
+    .hero-role {
+      font-family: var(--font-heading);
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      font-weight: 600;
+      color: var(--color-text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-tagline {
+      font-size: 1.04rem;
+      color: var(--color-text-muted);
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      animation: fadeInUp 0.9s ease-out 0.15s both;
+    }
+
+    .code-window {
+      width: 100%;
+      max-width: 420px;
+      background: #0F172A;
+      color: #E2E8F0;
+      border: 1px solid #1E293B;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 22px 45px rgba(15, 23, 42, 0.18);
+      animation: floatSlow 5s ease-in-out infinite;
+      text-align: left;
+    }
+
+    .code-window-header {
+      background: #1E293B;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #334155;
+    }
+
+    .code-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .window-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot-cobalt { background-color: #3B82F6; }
+    .dot-sky { background-color: #93C5FD; }
+    .dot-slate { background-color: #64748B; }
+
+    .code-filename {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #94A3B8;
+    }
+
+    .code-body {
+      padding: 1.45rem 1.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.75;
+    }
+
+    .code-line {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .c-kw { color: #93C5FD; font-weight: 600; }
+    .c-var { color: #F8FAFC; }
+    .c-prop { color: #CBD5E1; }
+    .c-str { color: #60A5FA; }
+    .c-comment { color: #64748B; font-style: italic; }
+
+    /* ==========================================================================
+       7. ABOUT SECTION
+       ========================================================================== */
+    .about-section {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      align-items: center;
+      gap: 3.5rem;
+    }
+
+    .profile-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .profile-backdrop {
+      position: absolute;
+      inset: 14px -14px -14px 14px;
+      background: var(--color-primary-soft);
+      border: 2px solid var(--color-primary-border);
+      border-radius: var(--radius-lg);
+      z-index: 0;
+      transition: transform 0.35s ease;
+    }
+
+    .profile-wrapper:hover .profile-backdrop {
+      transform: translate(4px, 4px);
+    }
+
+    .profile-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      background: linear-gradient(145deg, #EFF6FF 0%, #DBEAFE 100%);
+      border: 2px solid var(--color-surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 4 / 4.3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-frame svg,
+    .profile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-text h3 {
+      font-size: 1.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p {
+      color: var(--color-text-muted);
+      margin-bottom: 1.15rem;
+      font-size: 1rem;
+    }
+
+    .focus-box {
+      margin-top: 1.5rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .focus-title {
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-primary);
+      margin-bottom: 0.85rem;
+    }
+
+    .focus-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+    }
+
+    .focus-item {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-top: 3px solid var(--color-primary);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .focus-item:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-primary-hover);
+    }
+
+    .focus-name {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--color-text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .focus-detail {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       8. SKILLS SECTION (6 CORE SKILLS WITH BADGES & ANIMATED PROGRESS BARS)
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.7rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--color-primary-border);
+    }
+
+    .skill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+      gap: 0.75rem;
+    }
+
+    .skill-info {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .skill-badge-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .skill-card:hover .skill-badge-icon {
+      background: var(--color-primary);
+      color: var(--color-primary-contrast);
+    }
+
+    .skill-name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .skill-percent {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--color-primary);
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: var(--color-surface-alt);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1E3A8A 0%, #2563EB 100%);
+      border-radius: var(--radius-full);
+      animation: progressFill 1.2s ease-out forwards;
+      transition: filter 0.3s ease;
+    }
+
+    .skill-card:hover .progress-fill {
+      filter: brightness(1.12);
+    }
+
+    /* ==========================================================================
+       9. PROJECTS SECTION (2 FEATURED PROJECT CARDS)
+       ========================================================================== */
+    .projects-section {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.25rem;
+    }
+
+    .project-card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--color-primary-border);
+    }
+
+    .project-banner {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .banner-commerce {
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 60%, #E0E7FF 100%);
+    }
+
+    .banner-network {
+      background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 55%, #DBEAFE 100%);
+    }
+
+    .project-mockup {
+      width: 100%;
+      max-width: 310px;
+      transition: transform 0.35s ease;
+    }
+
+    .project-card:hover .project-mockup {
+      transform: scale(1.04);
+    }
+
+    .project-body {
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .project-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      background: var(--color-surface);
+      color: var(--color-primary);
+      border: 1px solid var(--color-primary-border);
+    }
+
+    .project-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+    }
+
+    .project-desc {
+      color: var(--color-text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      transition: gap 0.25s ease, color 0.25s ease;
+    }
+
+    .project-link:hover {
+      color: var(--color-primary-hover);
+      gap: 0.65rem;
+    }
+
+    /* ==========================================================================
+       10. DEDICATED CERTIFICATIONS SECTION
+       ========================================================================== */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .cert-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.65rem 1.85rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.1rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--color-primary-border);
+    }
+
+    .cert-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .cert-card:hover .cert-icon {
+      background: var(--color-primary);
+      color: var(--color-primary-contrast);
+    }
+
+    .cert-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .cert-issuer {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .cert-desc {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       11. CONTACT SECTION & SOCIAL MEDIA ICONS
+       ========================================================================== */
+    .contact-section {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-info-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-info-card p {
+      color: var(--color-text-muted);
+      margin-bottom: 1.75rem;
+      font-size: 0.96rem;
+    }
+
+    .contact-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-detail-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.95rem;
+      color: var(--color-text-main);
+      font-weight: 500;
+    }
+
+    .contact-detail-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .social-heading {
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .social-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .social-btn:hover {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-primary-contrast);
+      transform: translateY(-4px);
+    }
+
+    .contact-form-card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      color: var(--color-text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--color-text-main);
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-primary-hover);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea.form-control {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       12. FOOTER
+       ========================================================================== */
+    .footer {
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 2.25rem 0;
+      text-align: center;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .footer-name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #FFFFFF;
+    }
+
+    .footer-copy {
+      font-size: 0.88rem;
+      color: #94A3B8;
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .hero {
+        padding: 4rem 0 3.5rem;
+        text-align: center;
+      }
+
+      .hero-tagline {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: var(--header-height);
+        left: 0;
+        width: 100%;
+        background: var(--color-surface);
+        border-bottom: 1px solid var(--color-border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 0.75rem 1.25rem 1.25rem;
+        box-shadow: var(--shadow-md);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-link {
+        display: block;
+        width: 100%;
+        padding: 0.75rem 0.5rem;
+        border-bottom: 1px solid var(--color-surface-alt);
+      }
+
+      .nav-link::after {
+        display: none;
+      }
+
+      .nav-toggle-checkbox:checked ~ .nav-links {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .skills-grid,
+      .focus-list,
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 3.75rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       NAVBAR: Name + Smooth-Scrolling Links + Mobile Hamburger Drawer
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" aria-label="Ayesha Umar Home">
+        Ayesha Umar<span>.</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" aria-label="Toggle navigation menu" />
+      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </label>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#certifications" class="nav-link">Certifications</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         HERO / HOME SECTION
+         ====================================================================== -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            BSCS Student &bull; Jinnah University for Women
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I’m <span>Ayesha Umar</span>
+          </h1>
+          <p class="hero-role">
+            Web Developer, Software Builder &amp; Cybersecurity Enthusiast
+          </p>
+          <p class="hero-tagline">
+            Pursuing a Bachelor of Science in Computer Science at Jinnah University for Women (JUW), I build responsive web interfaces, structured Java and Python applications, and network security tools.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              Explore Projects
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              Contact Me
+            </a>
+          </div>
+        </div>
+
+        <!-- Clean Developer Code Preview Card -->
+        <div class="hero-visual">
+          <div class="code-window" role="region" aria-label="Developer Profile Code Snippet">
+            <div class="code-window-header">
+              <div class="code-dots" aria-hidden="true">
+                <span class="window-dot dot-cobalt"></span>
+                <span class="window-dot dot-sky"></span>
+                <span class="window-dot dot-slate"></span>
+              </div>
+              <span class="code-filename">ayesha.config.js</span>
+            </div>
+            <div class="code-body">
+              <span class="code-line"><span class="c-comment">// Portfolio configuration</span></span>
+              <span class="code-line"><span class="c-kw">const</span> <span class="c-var">developer</span> = {</span>
+              <span class="code-line">&nbsp;&nbsp;<span class="c-prop">name</span>: <span class="c-str">"Ayesha Umar"</span>,</span>
+              <span class="code-line">&nbsp;&nbsp;<span class="c-prop">degree</span>: <span class="c-str">"BS Computer Science"</span>,</span>
+              <span class="code-line">&nbsp;&nbsp;<span class="c-prop">university</span>: <span class="c-str">"JUW, Karachi"</span>,</span>
+              <span class="code-line">&nbsp;&nbsp;<span class="c-prop">stack</span>: [<span class="c-str">"HTML/CSS"</span>, <span class="c-str">"Java"</span>, <span class="c-str">"Python"</span>],</span>
+              <span class="code-line">&nbsp;&nbsp;<span class="c-prop">focus</span>: <span class="c-str">"Web Dev &amp; Cybersecurity"</span></span>
+              <span class="code-line">};</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT SECTION: Bio + Profile Portrait + Core Focus Areas
+         ====================================================================== -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">About Me</span>
+          <h2 class="section-title">Building Practical Software with Clean Design</h2>
+          <p class="section-subtitle">
+            Combining responsive web development, desktop applications, and network security fundamentals.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Profile Picture Container:
+               TO INSERT YOUR OWN PHOTO:
+               1. Save your photo (e.g., "ayesha-profile.jpg") in the same folder as index.html.
+               2. Uncomment the <img> line below and remove or comment out the <svg> block. -->
+          <div class="profile-wrapper">
+            <div class="profile-backdrop" aria-hidden="true"></div>
+            <div class="profile-frame">
+              <!-- <img src="ayesha-profile.jpg" alt="Ayesha Umar" /> -->
+              <svg viewBox="0 0 320 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrated portrait of Ayesha Umar">
+                <defs>
+                  <linearGradient id="bgGrad" x1="0" y1="0" x2="320" y2="340" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#EFF6FF" />
+                    <stop offset="100%" stop-color="#DBEAFE" />
+                  </linearGradient>
+                  <linearGradient id="hijabGrad" x1="90" y1="75" x2="230" y2="310" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1E3A8A" />
+                    <stop offset="100%" stop-color="#172554" />
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="340" fill="url(#bgGrad)" />
+                <circle cx="265" cy="65" r="45" fill="#2563EB" opacity="0.12" />
+                <circle cx="55" cy="275" r="55" fill="#1E3A8A" opacity="0.08" />
+
+                <path d="M68 340C72 268 112 238 160 238C208 238 248 268 252 340H68Z" fill="#0F172A" />
+                <path d="M96 155C96 108 124 80 160 80C196 80 224 108 224 155C224 205 204 265 160 282C116 265 96 205 96 155Z" fill="url(#hijabGrad)" stroke="#BFDBFE" stroke-width="1.5" />
+                <ellipse cx="160" cy="158" rx="42" ry="48" fill="#F8D8C6" />
+                <circle cx="145" cy="154" r="3.5" fill="#0F172A" />
+                <circle cx="175" cy="154" r="3.5" fill="#0F172A" />
+                <path d="M138 144C142 141 148 141 152 143" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M168 143C172 141 178 141 182 144" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M150 174C155 180 165 180 170 174" stroke="#1E3A8A" stroke-width="2.6" stroke-linecap="round" />
+                <rect x="106" y="268" width="108" height="64" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+                <circle cx="160" cy="300" r="8" fill="#2563EB" opacity="0.9" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="about-text">
+            <h3>Hello! I’m Ayesha Umar, a BSCS Undergraduate at Jinnah University for Women.</h3>
+            <p>
+              Studying Computer Science at Jinnah University for Women (JUW), I enjoy turning ideas into clean, working software—from responsive websites to Java and Python desktop applications.
+            </p>
+            <p>
+              Alongside frontend and backend development, I actively explore cybersecurity and network analysis, building tools that inspect live traffic and keep applications reliable.
+            </p>
+
+            <div class="focus-box">
+              <div class="focus-title">What I Focus On</div>
+              <div class="focus-list">
+                <div class="focus-item">
+                  <span class="focus-name">Web Development</span>
+                  <span class="focus-detail">Responsive layouts with semantic HTML5, CSS3 &amp; JavaScript.</span>
+                </div>
+                <div class="focus-item">
+                  <span class="focus-name">Software Apps</span>
+                  <span class="focus-detail">Structured Java &amp; Python desktop tools with intuitive UIs.</span>
+                </div>
+                <div class="focus-item">
+                  <span class="focus-name">Cybersecurity</span>
+                  <span class="focus-detail">Packet inspection, protocol analysis &amp; defensive coding.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SKILLS SECTION: 6 Core Skills with Badges & Animated Progress Bars
+         ====================================================================== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Technical Skills</span>
+          <h2 class="section-title">Core Competencies</h2>
+          <p class="section-subtitle">
+            Six foundational disciplines across web development, systems programming, security, and design.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-top">
+              <div class="skill-info">
+                <span class="skill-badge-icon" aria-hidden="true">WEB</span>
+                <span class="skill-name">HTML5 &amp; CSS3 (Responsive Design)</span>
+              </div>
+              <span class="skill-percent">95%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="HTML5 and CSS3 proficiency 95%">
+              <div class="progress-fill" style="width: 95%;"></div>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-top">
+              <div class="skill-info">
+                <span class="skill-badge-icon" aria-hidden="true">JS</span>
+                <span class="skill-name">JavaScript (ES6+ &amp; DOM)</span>
+              </div>
+              <span class="skill-percent">88%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript proficiency 88%">
+              <div class="progress-fill" style="width: 88%;"></div>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-top">
+              <div class="skill-info">
+                <span class="skill-badge-icon" aria-hidden="true">JAVA</span>
+                <span class="skill-name">Java &amp; Swing GUI Architecture</span>
+              </div>
+              <span class="skill-percent">90%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Java and Swing proficiency 90%">
+              <div class="progress-fill" style="width: 90%;"></div>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-top">
+              <div class="skill-info">
+                <span class="skill-badge-icon" aria-hidden="true">PY</span>
+                <span class="skill-name">Python &amp; Tkinter Desktop Tools</span>
+              </div>
+              <span class="skill-percent">86%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100" aria-label="Python and Tkinter proficiency 86%">
+              <div class="progress-fill" style="width: 86%;"></div>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-top">
+              <div class="skill-info">
+                <span class="skill-badge-icon" aria-hidden="true">SEC</span>
+                <span class="skill-name">Cybersecurity &amp; Network Analysis</span>
+              </div>
+              <span class="skill-percent">84%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100" aria-label="Cybersecurity and Network Analysis proficiency 84%">
+              <div class="progress-fill" style="width: 84%;"></div>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-top">
+              <div class="skill-info">
+                <span class="skill-badge-icon" aria-hidden="true">UI</span>
+                <span class="skill-name">UI/UX &amp; Digital Media Editing</span>
+              </div>
+              <span class="skill-percent">92%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="UI/UX and Digital Media Editing proficiency 92%">
+              <div class="progress-fill" style="width: 92%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PROJECTS SECTION: 2 Featured Project Cards
+         ====================================================================== -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Selected Work</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">
+            Two flagship applications demonstrating full-stack development and network traffic analysis.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project Card 1: SwiftMart -->
+          <article class="project-card">
+            <div class="project-banner banner-commerce">
+              <svg class="project-mockup" viewBox="0 0 320 175" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SwiftMart Online Shopping and Store Management Interface">
+                <rect x="10" y="10" width="300" height="155" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2" />
+                <rect x="26" y="26" width="85" height="10" rx="5" fill="#1E3A8A" />
+                <rect x="225" y="26" width="68" height="10" rx="5" fill="#DBEAFE" />
+                <rect x="26" y="50" width="82" height="96" rx="10" fill="#F8FAFC" stroke="#E2E8F0" />
+                <rect x="36" y="60" width="62" height="44" rx="6" fill="#DBEAFE" />
+                <rect x="36" y="112" width="48" height="7" rx="3.5" fill="#0F172A" />
+                <rect x="36" y="125" width="34" height="7" rx="3.5" fill="#2563EB" />
+
+                <rect x="119" y="50" width="82" height="96" rx="10" fill="#F8FAFC" stroke="#E2E8F0" />
+                <rect x="129" y="60" width="62" height="44" rx="6" fill="#E0E7FF" />
+                <rect x="129" y="112" width="52" height="7" rx="3.5" fill="#0F172A" />
+                <rect x="129" y="125" width="36" height="7" rx="3.5" fill="#2563EB" />
+
+                <rect x="212" y="50" width="82" height="96" rx="10" fill="#F8FAFC" stroke="#E2E8F0" />
+                <rect x="222" y="60" width="62" height="44" rx="6" fill="#DBEAFE" />
+                <rect x="222" y="112" width="45" height="7" rx="3.5" fill="#0F172A" />
+                <rect x="222" y="125" width="32" height="7" rx="3.5" fill="#2563EB" />
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">Java Backend</span>
+                <span class="project-tag">HTML, CSS &amp; JavaScript</span>
+                <span class="project-tag">Desktop Packaged</span>
+              </div>
+
+              <h3 class="project-title">SwiftMart — Online Shopping &amp; Store Management Platform</h3>
+              <p class="project-desc">
+                Full-stack online shopping and store management application built with a Java backend and a responsive HTML, CSS, and JavaScript frontend. Packaged as a standalone desktop application, it enables seamless product browsing, real-time inventory management, and streamlined order checkout.
+              </p>
+
+              <div class="project-footer">
+                <a href="https://github.com/ayeshaumar7/SwiftMart" target="_blank" rel="noopener noreferrer" class="project-link">
+                  View Source on GitHub
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 2: Network Sniffer -->
+          <article class="project-card">
+            <div class="project-banner banner-network">
+              <svg class="project-mockup" viewBox="0 0 320 175" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Network Sniffer Packet Capture and Protocol Analysis Dashboard">
+                <rect x="10" y="10" width="300" height="155" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+                <circle cx="32" cy="28" r="5" fill="#1E3A8A" />
+                <rect x="46" y="23" width="110" height="10" rx="5" fill="#0F172A" />
+                <rect x="28" y="112" width="22" height="34" rx="4" fill="#93C5FD" />
+                <rect x="60" y="88" width="22" height="58" rx="4" fill="#60A5FA" />
+                <rect x="92" y="70" width="22" height="76" rx="4" fill="#2563EB" />
+                <rect x="124" y="96" width="22" height="50" rx="4" fill="#3B82F6" />
+                <rect x="156" y="60" width="22" height="86" rx="4" fill="#1E3A8A" />
+                <rect x="196" y="54" width="96" height="40" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+                <circle cx="214" cy="74" r="6" fill="#1E3A8A" />
+                <rect x="228" y="70" width="50" height="8" rx="4" fill="#0F172A" />
+
+                <rect x="196" y="104" width="96" height="42" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+                <circle cx="214" cy="125" r="6" fill="#2563EB" />
+                <rect x="228" y="121" width="44" height="8" rx="4" fill="#0F172A" />
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">Tkinter GUI</span>
+                <span class="project-tag">Network Security</span>
+              </div>
+
+              <h3 class="project-title">Network Sniffer — Real-Time Packet Capture &amp; Traffic Analyzer</h3>
+              <p class="project-desc">
+                Python and Tkinter network monitoring tool designed to capture, decode, and inspect live network packets across TCP, UDP, and ICMP protocols. Features clear packet header breakdowns and live traffic filtering to help diagnose anomalies and strengthen network visibility.
+              </p>
+
+              <div class="project-footer">
+                <a href="https://github.com/ayeshaumar7/Network-Sniffer" target="_blank" rel="noopener noreferrer" class="project-link">
+                  View Source on GitHub
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CERTIFICATIONS SECTION: Dedicated Section for Credentials & Workshops
+         ====================================================================== -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Credentials</span>
+          <h2 class="section-title">Certifications &amp; Workshops</h2>
+          <p class="section-subtitle">
+            Academic workshops and technical certifications in cybersecurity, auditing, and web development.
+          </p>
+        </div>
+
+        <div class="cert-grid">
+          <article class="cert-card">
+            <div class="cert-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="cert-title">IS Audit Workshop Certificate</h3>
+              <div class="cert-issuer">International Conference on Cybersecurity</div>
+              <p class="cert-desc">Hands-on training in Information Systems auditing, control evaluation, and security compliance.</p>
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <div>
+              <h3 class="cert-title">Introduction to Cybersecurity</h3>
+              <div class="cert-issuer">Cisco Networking Academy</div>
+              <p class="cert-desc">Foundational concepts in network defense, threat landscapes, and protecting digital infrastructure.</p>
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h3 class="cert-title">Responsive Web Design</h3>
+              <div class="cert-issuer">freeCodeCamp</div>
+              <p class="cert-desc">Modern semantic HTML5, CSS Flexbox, Grid layouts, and mobile-first accessibility standards.</p>
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="7"></circle>
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h3 class="cert-title">Tequest Technical Appreciation</h3>
+              <div class="cert-issuer">Jinnah University for Women (JUW)</div>
+              <p class="cert-desc">Recognized for active technical contribution and participation in university computing events.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTACT SECTION: Styled Form + Social Media Icons
+         ====================================================================== -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Contact</span>
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-subtitle">
+            Interested in collaborating or discussing an internship opportunity? Send a message below.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h3>Let’s Connect</h3>
+            <p>
+              I am open to software engineering, frontend web development, and cybersecurity internship opportunities where I can build reliable products and keep learning.
+            </p>
+
+            <div class="contact-detail-list">
+              <div class="contact-detail-item">
+                <span class="contact-detail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </span>
+                ayeshaumartalwar7@gmail.com
+              </div>
+
+              <div class="contact-detail-item">
+                <span class="contact-detail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                Karachi, Pakistan &bull; Remote &amp; On-Site
+              </div>
+            </div>
+
+            <div class="social-heading">Social Profiles</div>
+            <div class="social-links">
+              <!-- GitHub -->
+              <a href="https://github.com/ayeshaumar7" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub Profile">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+              </a>
+
+              <!-- LinkedIn -->
+              <a href="https://www.linkedin.com/in/ayesha-umar" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn Profile">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+
+              <!-- Email -->
+              <a href="mailto:ayeshaumartalwar7@gmail.com" class="social-btn" aria-label="Email Ayesha Umar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form-card" action="#" method="post">
+            <div class="form-group">
+              <label for="name" class="form-label">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                class="form-control"
+                placeholder="Enter your full name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                placeholder="Enter your email address"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="message" class="form-label">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                class="form-control"
+                placeholder="Write your message here..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit">
+              Send Message
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-name">Ayesha Umar</div>
+      <p class="footer-copy">&copy; 2026 Ayesha Umar. Built with semantic HTML5 &amp; responsive CSS3.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
