@@ -1103,6 +1103,63 @@
         padding: 3.75rem 0;
       }
     }
+    /* 1. Global Mobile Overflow & Box-Sizing Safety */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* 2. Make the Code Card & Preformatted Text Shrink on Mobile */
+.code-card, pre, code {
+  max-width: 100%;
+  overflow-x: auto;       /* Scrolls inside the box instead of breaking the page */
+  white-space: pre-wrap;  /* Wraps long lines cleanly on phones */
+  word-break: break-word;
+}
+
+/* 3. Mobile Breakpoint Fixes */
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Allow the university pill badge to wrap cleanly */
+  .hero-badge, .badge {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.4;
+    padding: 8px 14px;
+    max-width: 100%;
+  }
+
+  /* Fluid heading size so "Hi, I'm Ayesha Umar" never clips */
+  h1, .hero-title {
+    font-size: clamp(1.85rem, 8vw, 2.5rem);
+    line-height: 1.2;
+    word-wrap: break-word;
+  }
+
+  /* Stack the two Hero buttons vertically on small phones */
+  .hero-buttons, .btn-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .hero-buttons a, .btn-group a {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}
   </style>
 </head>
 <body>
